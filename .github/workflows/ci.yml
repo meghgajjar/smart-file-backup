@@ -24,7 +24,7 @@ jobs:
       - name: Start MinIO
         run: |
           docker compose up -d --build
-          curl --fail --silent --show-error --retry 30 --retry-connrefused \
+          curl --fail --silent --show-error --retry 30 --retry-all-errors \
             --retry-delay 2 --max-time 5 http://127.0.0.1:9000/minio/health/live
 
       - name: Run all tests
